@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A060B">
 <title>Happy 12_12</title>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -165,7 +165,7 @@
       <div class="songcard" id="songCard" role="button" tabindex="0" aria-label="Play our song">
         <p class="songcard__hint" id="songHint">Tap to play our song</p>
         <div class="songcard__photo" id="songPhotoBox">
-          <img id="songPhoto" src="assets/song-photo.jpg" alt="">
+          <img id="songPhoto" src="song-photo.jpg" alt="">
         </div>
         <div class="songbar">
           <span class="songcard__btn" aria-hidden="true">
@@ -212,7 +212,7 @@
         <path d="M40 106l48 4" stroke="#DCD0BE" stroke-width="1"/>
       </svg>
 
-      <audio id="audio" src="assets/song.mp3" loop preload="metadata"></audio>
+      <audio id="audio" src="song.mp3" loop preload="metadata"></audio>
     </div>
   </section>
 
@@ -239,6 +239,7 @@
 (function () {
   var cfg = (typeof GIFT !== 'undefined') ? GIFT : (window.GIFT || {});
   var $ = function (sel) { return document.querySelector(sel); };
+  var rootAsset = function (src) { return String(src).replace(/^assets\/(?:fonts\/)?/, ''); };
 
   /* ---------- 1. direction ---------- */
   document.documentElement.setAttribute('dir', cfg.direction === 'rtl' ? 'rtl' : 'ltr');
@@ -272,14 +273,14 @@
   if (cfg.quote) $('#quoteText').textContent = cfg.quote;
   if (cfg.songTitle) $('#npTitle').textContent = cfg.songTitle;
   if (cfg.songArtist) $('#npArtist').textContent = cfg.songArtist;
-  if (cfg.songPhoto) $('#songPhoto').src = cfg.songPhoto;
+  if (cfg.songPhoto) $('#songPhoto').src = rootAsset(cfg.songPhoto);
 
   /* ---------- 3. film strip ---------- */
   var strip = $('#filmStrip');
   var photos = (cfg.photos && cfg.photos.length) ? cfg.photos : ['assets/photo-1.jpg'];
   photos.slice(0, 6).forEach(function (src, i) {
     var img = document.createElement('img');
-    img.src = src;
+    img.src = rootAsset(src);
     img.alt = '';
     img.loading = i === 0 ? 'eager' : 'lazy';
     strip.appendChild(img);
@@ -344,7 +345,7 @@
   /* ---------- 8. song ---------- */
   var card = $('#songCard');
   var audio = $('#audio');
-  if (cfg.songFile) audio.src = cfg.songFile;
+  if (cfg.songFile) audio.src = rootAsset(cfg.songFile);
   var videoId = /^[A-Za-z0-9_-]{11}$/.test(cfg.youtubeId || '') ? cfg.youtubeId : '';
 
   if (videoId) {

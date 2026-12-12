@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A060B">
+<title>Happy 12_12</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ====== SVG filters + shared shapes ====== -->
+<svg class="svgdefs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="torn-sm" x="-12%" y="-30%" width="124%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.07" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="torn" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.03" numOctaves="4" seed="9" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="torn-lg" x="-4%" y="-10%" width="108%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="4" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <radialGradient id="waxg" cx="36%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#B73C48"/>
+      <stop offset="42%" stop-color="#8A1F2B"/>
+      <stop offset="100%" stop-color="#4B0911"/>
+    </radialGradient>
+
+    <linearGradient id="bowg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A32430"/>
+      <stop offset="55%" stop-color="#7C1521"/>
+      <stop offset="100%" stop-color="#4E0A12"/>
+    </linearGradient>
+
+    <linearGradient id="camg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8E1B27"/>
+      <stop offset="100%" stop-color="#4A0A12"/>
+    </linearGradient>
+
+    <g id="waxseal">
+      <path d="M60 104C25 82 7 62 7 45c0-16 12-26 26-26 10 0 20 6 27 17 7-11 17-17 27-17 14 0 26 10 26 26 0 17-18 37-53 59z"
+            fill="url(#waxg)" stroke="#3F070D" stroke-width="2.2"/>
+      <ellipse cx="43" cy="36" rx="21" ry="12" fill="#fff" opacity=".09" transform="rotate(-20 43 36)"/>
+      <path d="M22 47c2-8 8-14 16-17" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+      <path d="M96 40c5 6 6 13 2 20" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ====== Top bar ====== -->
+<header class="bar">
+  <div class="bar__inner">
+    <button class="bar__x" id="toTop" type="button" aria-label="Back to the start">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="bar__mid">
+      <span class="bar__title" id="barTitle">Happy 12_12 💌</span>
+      <svg class="bar__chev" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+        <path d="M6 9.5l6 5.5 6-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="counter" id="counter" aria-live="polite">
+    <svg viewBox="0 0 24 24" width="10" height="10" aria-hidden="true">
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M7.5 5.5v13M16.5 5.5v13" stroke="currentColor" stroke-width="1.7"/>
+    </svg>
+    <span id="counterText">1 of 5</span>
+  </div>
+</header>
+
+<main id="page">
+
+  <!-- ================= 1 · COVER ================= -->
+  <section class="s s--cover" id="cover" data-page="1">
+    <div class="cover">
+      <p class="cover__open" id="openText">Open it</p>
+
+      <button class="env" id="env" type="button" aria-label="Open the letter">
+        <span class="env__body" aria-hidden="true"></span>
+        <span class="env__letter" aria-hidden="true"></span>
+        <span class="env__fold env__fold--l" aria-hidden="true"></span>
+        <span class="env__fold env__fold--r" aria-hidden="true"></span>
+        <span class="env__fold env__fold--b" aria-hidden="true"></span>
+        <span class="env__flap" aria-hidden="true"></span>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><use href="#waxseal"/></svg>
+      </button>
+
+      <div class="cover__hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 · LETTER ================= -->
+  <section class="s s--letter" id="letter" data-page="2">
+    <article class="paper">
+      <svg class="seal seal--top" viewBox="0 0 120 120" aria-hidden="true"><use href="#waxseal"/></svg>
+      <h1 class="paper__title" id="letterTitle">HAPPY 12/12</h1>
+      <div class="paper__body" id="letterBody"></div>
+      <p class="paper__sign" id="signature" hidden></p>
+    </article>
+  </section>
+
+  <!-- ================= 3 · PHOTOS ================= -->
+  <section class="s s--photos" id="photos" data-page="3">
+    <span class="sheet" aria-hidden="true"></span>
+    <span class="band band--photo" aria-hidden="true"></span>
+
+    <div class="stage">
+      <div class="stage__row">
+        <div class="filmcol">
+          <div class="favlabel"><span id="favLabel">Favorite person</span>
+            <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
+              <path d="M12 21C5 16 2 12 2 8.6 2 6 4 4 6.4 4c1.9 0 3.8 1.2 5.6 3.5C13.8 5.2 15.7 4 17.6 4 20 4 22 6 22 8.6 22 12 19 16 12 21z" fill="#6E1420"/>
+            </svg>
+          </div>
+          <div class="film">
+            <div class="film__strip" id="filmStrip"></div>
+          </div>
+          <div class="luvtag">I love you</div>
+        </div>
+
+        <div class="notebook">
+          <div class="notebook__text" id="noteText"></div>
+          <svg class="deco deco--bow" viewBox="0 0 140 120" aria-hidden="true">
+            <g fill="url(#bowg)">
+              <path d="M70 52C53 27 21 21 14 37c-7 16 9 31 26 31 12 0 22-8 30-16z"/>
+              <path d="M70 52c17-25 49-31 56-15 7 16-9 31-26 31-12 0-22-8-30-16z"/>
+              <path d="M65 57c-9 17-21 33-37 45l23-3c8-9 14-25 19-35z"/>
+              <path d="M75 57c9 17 21 33 37 45l-23-3c-8-9-14-25-19-35z"/>
+            </g>
+            <ellipse cx="70" cy="54" rx="9.5" ry="8.5" fill="#A82934"/>
+            <ellipse cx="67.5" cy="51.5" rx="3.5" ry="3" fill="rgba(255,255,255,.18)"/>
+          </svg>
+          <svg class="deco deco--cherries" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M46 60C42 40 50 24 66 16" fill="none" stroke="#3B4A2A" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M54 62C56 44 66 30 80 26" fill="none" stroke="#3B4A2A" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M66 16c6-6 14-6 18-2-4 6-12 8-18 2z" fill="#4C5F33"/>
+            <circle cx="44" cy="66" r="13" fill="#5E1017"/>
+            <circle cx="40" cy="62" r="4" fill="rgba(255,255,255,.22)"/>
+            <circle cx="62" cy="68" r="12" fill="#6E1420"/>
+            <circle cx="58" cy="64" r="3.6" fill="rgba(255,255,255,.2)"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 4 · SONG ================= -->
+  <section class="s s--song" id="song" data-page="4">
+    <span class="band band--song" aria-hidden="true"></span>
+    <span class="sheet sheet--song" aria-hidden="true"></span>
+
+    <div class="songwrap">
+      <div class="songcard" id="songCard" role="button" tabindex="0" aria-label="Play our song">
+        <p class="songcard__hint" id="songHint">Tap to play our song</p>
+        <div class="songcard__photo" id="songPhotoBox">
+          <img id="songPhoto" src="assets/song-photo.jpg" alt="">
+        </div>
+        <div class="songbar">
+          <span class="songcard__btn" aria-hidden="true">
+            <svg class="ico ico--play" viewBox="0 0 24 24" width="13" height="13"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor"/></svg>
+            <svg class="ico ico--pause" viewBox="0 0 24 24" width="13" height="13"><path d="M8.5 5.5h2.6v13H8.5zM12.9 5.5h2.6v13h-2.6z" fill="currentColor"/></svg>
+          </span>
+          <div class="np__meta">
+            <b class="np__t" id="npTitle" dir="auto">Lovesong</b>
+            <i class="np__a" id="npArtist" dir="auto">Adele</i>
+          </div>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+
+      <a class="song-fallback" id="songFallback" target="_blank" rel="noopener" hidden>Open on YouTube</a>
+
+      <svg class="deco deco--camera" viewBox="0 0 130 92" aria-hidden="true">
+        <rect x="6" y="20" width="118" height="66" rx="7" fill="url(#camg)"/>
+        <rect x="6" y="20" width="118" height="9" rx="4" fill="rgba(255,255,255,.14)"/>
+        <rect x="44" y="11" width="34" height="12" rx="3" fill="#5E1019"/>
+        <circle cx="65" cy="56" r="24" fill="#2E060B"/>
+        <circle cx="65" cy="56" r="19" fill="#7E7E78"/>
+        <circle cx="65" cy="56" r="13" fill="#241A1A"/>
+        <circle cx="60" cy="51" r="5" fill="rgba(255,255,255,.28)"/>
+        <rect x="96" y="33" width="16" height="10" rx="2" fill="#E6D6B8" opacity=".8"/>
+        <text x="26" y="76" font-family="Cormorant Garamond, serif" font-size="11" letter-spacing="1.4" fill="#E9D2C6">LOVE</text>
+        <path d="M28 60c2-3 6-2 6 1 0 2-3 4-6 6-3-2-6-4-6-6 0-3 4-4 6-1z" fill="#C0453F" opacity=".85"/>
+        <path d="M41 52c1.6-2.4 4.8-1.6 4.8.8 0 1.6-2.4 3.2-4.8 4.8-2.4-1.6-4.8-3.2-4.8-4.8 0-2.4 3.2-3.2 4.8-.8z" fill="#C0453F" opacity=".7"/>
+      </svg>
+
+      <svg class="deco deco--tulips" viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M42 150C40 112 44 80 48 64" stroke="#4E6136" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M62 150V60" stroke="#4E6136" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M82 150c2-38-2-70-6-86" stroke="#4E6136" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M50 116c-11-6-17-19-15-30 11 4 17 15 19 28z" fill="#5B7040"/>
+        <path d="M74 120c11-5 17-17 15-27-11 4-17 14-19 26z" fill="#5B7040"/>
+        <g fill="#A01C29">
+          <path d="M48 64c-9 0-14-7-14-15 0-8 5-13 9-17 1 6 2 10 5 10s4-4 5-10c4 4 9 9 9 17 0 8-5 15-14 15z"/>
+          <path d="M62 60c-9 0-14-7-14-15 0-8 5-13 9-17 1 6 2 10 5 10s4-4 5-10c4 4 9 9 9 17 0 8-5 15-14 15z"/>
+          <path d="M78 64c-9 0-14-7-14-15 0-8 5-13 9-17 1 6 2 10 5 10s4-4 5-10c4 4 9 9 9 17 0 8-5 15-14 15z"/>
+        </g>
+        <path d="M31 150l9-44 48 4 12 40z" fill="#F2EADC"/>
+        <path d="M31 150l9-44 48 4 12 40z" fill="none" stroke="#DCD0BE" stroke-width="1"/>
+        <path d="M40 106l48 4" stroke="#DCD0BE" stroke-width="1"/>
+      </svg>
+
+      <audio id="audio" src="assets/song.mp3" loop preload="metadata"></audio>
+    </div>
+  </section>
+
+  <!-- ================= 5 · QUOTE ================= -->
+  <section class="s s--quote" id="quote" data-page="5">
+    <span class="sheet" aria-hidden="true"></span>
+    <svg class="road" viewBox="0 0 400 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="road__fill" d="M58 -40C30 70 40 142 102 182 176 228 320 200 348 268c22 54 6 96-16 136-32 60-210 60-262 112-52 52-30 140 60 172 96 34 196 6 232 66"/>
+      <path class="road__line" d="M58 -40C30 70 40 142 102 182 176 228 320 200 348 268c22 54 6 96-16 136-32 60-210 60-262 112-52 52-30 140 60 172 96 34 196 6 232 66"/>
+    </svg>
+
+    <div class="quotebox">
+      <p class="quote" id="quoteText">Do you have a map? Because I keep getting lost in your eyes.</p>
+      <svg class="quote__heart" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+        <path d="M12 21C5 16 2 12 2 8.6 2 6 4 4 6.4 4c1.9 0 3.8 1.2 5.6 3.5C13.8 5.2 15.7 4 17.6 4 20 4 22 6 22 8.6 22 12 19 16 12 21z" fill="#5E1017"/>
+      </svg>
+    </div>
+  </section>
+
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var cfg = (typeof GIFT !== 'undefined') ? GIFT : (window.GIFT || {});
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  /* ---------- 1. direction ---------- */
+  document.documentElement.setAttribute('dir', cfg.direction === 'rtl' ? 'rtl' : 'ltr');
+
+  /* ---------- 2. texts ---------- */
+  if (cfg.title) { $('#barTitle').textContent = cfg.title; document.title = cfg.title; }
+  if (cfg.openText) $('#openText').textContent = cfg.openText;
+  if (cfg.letterTitle) $('#letterTitle').textContent = cfg.letterTitle;
+  if (cfg.letterBody) {
+    var lb = $('#letterBody');
+    String(cfg.letterBody).split(/\n\s*\n/).forEach(function (par) {
+      var t = par.replace(/\s*\n\s*/g, ' ').trim();
+      if (!t) return;
+      var p = document.createElement('p');
+      p.setAttribute('dir', 'auto');
+      var heartIndex = lb.childElementCount === 0 ? t.indexOf('♥️') : -1;
+      if (heartIndex === -1) {
+        p.textContent = t;
+      } else {
+        var heart = document.createElement('span');
+        heart.className = 'paper__heart';
+        heart.textContent = t.slice(heartIndex, heartIndex + 2);
+        p.append(t.slice(0, heartIndex), heart, t.slice(heartIndex + 2));
+      }
+      lb.appendChild(p);
+    });
+  }
+  if (cfg.signature) { var s = $('#signature'); s.textContent = cfg.signature; s.hidden = false; }
+  if (cfg.favoriteLabel) $('#favLabel').textContent = cfg.favoriteLabel;
+  if (cfg.noteText) $('#noteText').textContent = cfg.noteText;
+  if (cfg.quote) $('#quoteText').textContent = cfg.quote;
+  if (cfg.songTitle) $('#npTitle').textContent = cfg.songTitle;
+  if (cfg.songArtist) $('#npArtist').textContent = cfg.songArtist;
+  if (cfg.songPhoto) $('#songPhoto').src = cfg.songPhoto;
+
+  /* ---------- 3. film strip ---------- */
+  var strip = $('#filmStrip');
+  var photos = (cfg.photos && cfg.photos.length) ? cfg.photos : ['assets/photo-1.jpg'];
+  photos.slice(0, 6).forEach(function (src, i) {
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.loading = i === 0 ? 'eager' : 'lazy';
+    strip.appendChild(img);
+  });
+
+  /* ---------- 4. page counter ---------- */
+  var sections = [].slice.call(document.querySelectorAll('.s'));
+  var counterText = $('#counterText');
+  var current = 0;
+
+  function syncCounter() {
+    var probe = window.pageYOffset + window.innerHeight * 0.42;
+    var idx = 0;
+    for (var i = 0; i < sections.length; i++) {
+      var top = sections[i].getBoundingClientRect().top + window.pageYOffset;
+      if (top <= probe) idx = i;
+    }
+    if (idx !== current) {
+      current = idx;
+      counterText.textContent = (idx + 1) + ' of ' + sections.length;
+      var c = $('#counter');
+      c.classList.remove('is-pop');
+      void c.offsetWidth;
+      c.classList.add('is-pop');
+    }
+  }
+  window.addEventListener('scroll', syncCounter, { passive: true });
+  window.addEventListener('resize', syncCounter);
+  syncCounter();
+
+  /* ---------- 5. reveal on scroll ---------- */
+  var targets = [].slice.call(document.querySelectorAll('.paper, .stage, .songwrap, .quotebox, .cover'));
+  targets.forEach(function (el) { el.classList.add('reveal'); });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- 6. envelope ---------- */
+  var env = $('#env');
+  env.addEventListener('click', function () {
+    if (env.classList.contains('is-open')) return;
+    env.classList.add('is-open');
+    var letter = document.querySelector('.s--letter');
+    setTimeout(function () {
+      letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 820);
+  });
+
+  /* ---------- 7. back to top ---------- */
+  $('#toTop').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------- 8. song ---------- */
+  var card = $('#songCard');
+  var audio = $('#audio');
+  if (cfg.songFile) audio.src = cfg.songFile;
+  var videoId = /^[A-Za-z0-9_-]{11}$/.test(cfg.youtubeId || '') ? cfg.youtubeId : '';
+
+  if (videoId) {
+    var fallback = $('#songFallback');
+    fallback.href = 'https://www.youtube.com/watch?v=' + videoId;
+    fallback.hidden = false;
+    $('#songHint').textContent = 'Tap to listen on YouTube';
+    card.setAttribute('aria-label', 'Listen to our song on YouTube');
+  }
+
+  function setPlaying(on) {
+    card.classList.toggle('is-playing', on);
+    var w = document.querySelector('.songwrap');
+    if (w) w.classList.toggle('is-playing', on);
+  }
+
+  function toggleSong() {
+    if (videoId) {
+      $('#songFallback').click();
+      return;
+    }
+    if (audio.paused) {
+      audio.play().catch(function () { setPlaying(false); });
+    } else {
+      audio.pause();
+    }
+  }
+
+  card.addEventListener('click', toggleSong);
+  card.addEventListener('keydown', function (e) {
+    if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleSong(); }
+  });
+  audio.addEventListener('play', function () { setPlaying(true); });
+  audio.addEventListener('pause', function () { setPlaying(false); });
+})();
+</script>
+</body>
+</html>

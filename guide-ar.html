@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الاستخدام — صفحة الهدية</title>
+<style>
+  :root{--ink:#2C1B18;--soft:#6B5750;--line:#E3D8CC;--cream:#FBF6EE;--red:#6E121C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+       font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+       font-size:16px;line-height:1.85;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:26px;line-height:1.35;margin:0 0 6px;color:var(--red)}
+  h2{font-size:20px;margin:38px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--red)}
+  p{margin:0 0 14px}
+  strong{font-weight:700}
+  code{background:#F1E7DA;border:1px solid #E5D8C8;border-radius:4px;
+       padding:1px 6px;font-family:Consolas,monospace;font-size:14px;direction:ltr;
+       display:inline-block;unicode-bidi:isolate;color:#7A2A2A}
+  ul,ol{margin:0 0 16px;padding-inline-start:22px}
+  li{margin:0 0 7px}
+  hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+  blockquote{margin:0 0 16px;padding:12px 16px;background:#F7EDDD;border-inline-start:4px solid #C0453F;
+             border-radius:0 6px 6px 0;color:#5A3A32;font-size:15px}
+  blockquote p{margin:0}
+  table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;background:#fff;
+        border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#F5EADD;font-weight:700;color:var(--red)}
+  tr:last-child td{border-bottom:0}
+  a{color:#8E2A2A}
+  @media(max-width:480px){body{font-size:15px}.wrap{padding:20px 14px 60px}h1{font-size:22px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>دليل الاستخدام — صفحة الهدية</h1>
+<p>الصفحة دي فيها 5 صفحات بتتقلب مع بعض: الغلاف، الجواب، الصور، الأغنية، والاقتباس. كل حاجة فيها بتتغير من ملف واحد اسمه <strong>config.js</strong>. مفيش كود محتاج تفهمه.</p>
+<hr>
+<h2>1) الملفات — مين بيعمل إيه</h2>
+<table><thead><tr><th>الملف</th><th>تعمل فيه إيه</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>هيكل الصفحة. <strong>متلمسوش.</strong></td></tr><tr><td><code>style.css</code></td><td>الألوان والشكل. <strong>متلمسوش.</strong></td></tr><tr><td><code>config.js</code></td><td><strong>ده اللي هتعدّل فيه.</strong> الكلام والصور والأغنية كلها هنا.</td></tr><tr><td><code>assets/</code></td><td>فولدر فيه الصور والأغنية والخطوط.</td></tr></tbody></table>
+<hr>
+<h2>2) الصور</h2>
+<p>عندك مكانين للصور:</p>
+<p><strong>أ) صور شريط الفيلم</strong> (صفحة الصور): <code>assets/photo-1.jpg</code> لحد <code>photo-4.jpg</code></p>
+<p><strong>ب) صورة كارت الأغنية</strong>: <code>assets/song-photo.jpg</code></p>
+<p>أسهل طريقة: بدّل الصور بنفس الأسماء بالظبط. امسح <code>photo-1.jpg</code> وحط صورتك وسمّيها <code>photo-1.jpg</code>.</p>
+<ul><li>خلّي الصورة مربعة أو طولية شوية، مش عريضة أوي.</li><li>عايز صور أكتر من 4؟ افتح <code>config.js</code> وزوّد سطر جديد جوه <code>photos</code>.</li><li>عايز أقل؟ امسح السطر الزيادة (وخلي بالك من الفاصلة).</li></ul>
+<hr>
+<h2>3) الكلام</h2>
+<p>افتح <code>config.js</code> بأي برنامج (Notepad أو VS Code) وعدّل اللي بين علامتين التنصيص <code>&quot; &quot;</code> بس:</p>
+<ul><li><code>title</code> — العنوان اللي فوق في الشريط.</li><li><code>openText</code> — الكلمة اللي على الغلاف.</li><li><code>letterTitle</code> — عنوان الجواب.</li><li><code>letterBody</code> — نص الجواب. سيبه بين علامتين ` (العلامة اللي فوق زرار Tab). كل فقرة وبينها سطر فاضي.</li><li><code>signature</code> — اسمك تحت الجواب. مش عايزها؟ سيبه <code>&quot;&quot;</code>.</li><li><code>favoriteLabel</code> — اللافتة اللي على شريط الصور.</li><li><code>noteText</code> — الكلام اللي بخط اليد على النوتبوك. كل سطر لوحده.</li><li><code>quote</code> — الاقتباس في آخر صفحة.</li><li><code>songTitle</code> و <code>songArtist</code> — اسم الأغنية والمطرب.</li></ul>
+<blockquote><strong>مهم:</strong> متلمسش علامات التنصيص <code>&quot; &quot;</code> ولا الفاصلة اللي في آخر السطر.</blockquote>
+<hr>
+<h2>4) الأغنية</h2>
+<p><strong>الطريقة الأولى (ملف):</strong> حطّ الأغنية جوه <code>assets</code> وسمّيها <code>song.mp3</code>. هتشتغل لوحدها.</p>
+<p><strong>الطريقة التانية (يوتيوب):</strong> افتح الأغنية على يوتيوب، خد الكود اللي بعد <code>v=</code> في اللينك، وحطّه في <code>youtubeId</code> جوه <code>config.js</code>. مثال: لينك شكله <code>youtube.com/watch?v=ABC123</code> → تحط <code>&quot;ABC123&quot;</code>. لو حطيت كود يوتيوب، زرار الأغنية هيفتح صفحة يوتيوب بدل تشغيل ملف من جوه القالب. ممكن تحتاج تدوس تشغيل في يوتيوب.</p>
+<blockquote>الملف اللي جوه <code>assets/song.mp3</code> دلوقتي <strong>موسيقى مؤقتة</strong>، لازم تغيّرها بأغنيتكم.</blockquote>
+<hr>
+<h2>5) عربي ولا إنجليزي</h2>
+<p>في <code>config.js</code> فيه سطر اسمه <code>direction</code>:</p>
+<ul><li><code>&quot;ltr&quot;</code> — إنجليزي.</li><li><code>&quot;rtl&quot;</code> — عربي.</li></ul>
+<p>لو الجواب عربي خليها <code>&quot;rtl&quot;</code> وهيظبط لوحده.</p>
+<hr>
+<h2>6) تجربتها على جهازك</h2>
+<p>دوس دبل كليك على <code>index.html</code> وهتفتح في المتصفح. كل حاجة بتشتغل من غير إنترنت (الخطوط محمّلة جوه الملف)، ما عدا الأغنية لو اخترت يوتيوب.</p>
+<hr>
+<h2>7) النشر على GitHub Pages</h2>
+<ol><li>اعمل حساب على <a href="https://github.com">github.com</a> لو مفيش عندك.</li><li>دوس <strong>New repository</strong>، سمّيه مثلاً <code>gift</code>، اختار <strong>Public</strong> للقالب التجريبي بس، ودوس <strong>Create repository</strong>.</li><li>دوس <strong>Add file → Upload files</strong>، واسحب الملفات والفولدر اللي جوه الفولدر:</li></ol>
+<p><code>index.html</code> و <code>style.css</code> و <code>config.js</code> و فولدر <code>assets</code> كامل.</p>
+<ol><li>تحت دوس <strong>Commit changes</strong>.</li><li>روح <strong>Settings → Pages</strong>. تحت <strong>Source</strong> اختار <strong>Deploy from a branch</strong>،</li></ol>
+<p>والـ <strong>Branch</strong> اختار <code>main</code> و <code>/(root)</code>، ودوس <strong>Save</strong>.</p>
+<ol><li>استنى دقيقة، وهتلاقي اللينك: <code>https://اسم-حسابك.github.io/gift/</code></li><li>افتح اللينك على الموبايل، وبقى ده اللينك اللي تبعته.</li></ol>
+<p><strong>بعد كده لما تحب تعدّل:</strong> افتح الملف من على GitHub (زرار القلم)، عدّل، دوس <strong>Commit changes</strong>، واستنى دقيقة واللينك بيتحدّث لوحده.</p>
+<hr>
+<h2>8) مشاكل شائعة</h2>
+<p><strong>الصور مش ظاهرة</strong> اتأكد إن أسماء الصور بنفس الحروف بالظبط (<code>photo-1.jpg</code> مش <code>Photo-1.JPG</code>)، وإن فولدر <code>assets</code> مرفوع كامل على GitHub.</p>
+<p><strong>الأغنية مش شغالة</strong> اتأكد إن الملف اسمه <code>song.mp3</code> وجوه فولدر <code>assets</code>.</p>
+<p><strong>الصفحة بيضاء أو فاضية</strong> غالباً في غلطة في <code>config.js</code>: فاصلة ناقصة أو علامة تنصيص زيادة. رجّع آخر تعديل كنت عملته.</p>
+<p><strong>اللينك بيدي 404</strong> استنى دقيقتين بعد ما تفعّل Pages، وبعدها اعمل Refresh.</p>
+<hr>
+<p>الصور في النسخة دي صوركم. متحطّهاش في مستودع أو موقع عام إلا لو إنتوا موافقين إن أي حد يقدر يشوفها. الجواب والتاريخ موجودين في ملف الإعدادات. أغنية أوقات أشوف ملامحك لفرقة المصريين بتفتح على يوتيوب في المتصفح.</p>
+</div></body></html>
